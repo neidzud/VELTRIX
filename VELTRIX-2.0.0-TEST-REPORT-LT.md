@@ -92,7 +92,14 @@ Visi suplanuoti testai baigti. Atlikta servisų, interaktyvaus WPF UI, realių s
 
 ---
 
-## 6. Galutinė išvada
+## 6. Žinomi apribojimai ir rizikos
+
+- Testuota vienoje Windows konfigūracijoje (vienas įrenginys, viena Windows versija, aparatinė įranga ir lokalė).
+- Sąmoningai nevykdyti destruktyvūs ir UAC privilegijų reikalaujantys testai (realių procesų žudymas, administratoriaus restartas, Explorer paleidimas, pilnas interneto speed testas).
+- Stabilumo soak testas truko 3 min.; ilgesnis kelių valandų ciklas neatliktas.
+- 1 UI testas sąmoningai praleistas.
+
+## 7. Galutinė išvada
 
 **VELTRIX 2.0.0 yra paruošta viešam išleidimui (Release).**
 
