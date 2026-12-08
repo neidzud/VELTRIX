@@ -1,0 +1,32 @@
+name: Attach release assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release packages
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 5 -o VELTRIX-Setup.zip https://files.catbox.moe/hopry6.zip
+          curl -fL --retry 3 --retry-delay 5 -o VELTRIX-Portable.zip https://files.catbox.moe/32klao.zip
+          ls -lh VELTRIX-Setup.zip VELTRIX-Portable.zip
+
+      - name: Verify checksums
+        run: |
+          set -euo pipefail
+          unzip -q VELTRIX-Setup.zip
+          echo "C78A6426F1EAADB99D3838261EDCB2AF569BCEDB3B95161C34093B3EF65E3901  VELTRIX-Setup.exe" | sha256sum -c -
+          echo "D2EFEDC2C260CC0C99F171CB5CB4C81D744F08FCEBD0C67A9B78E18473CCAE4B  VELTRIX-Portable.zip" | sha256sum -c -
+
+      - name: Attach assets to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v2.0.0 VELTRIX-Setup.zip VELTRIX-Portable.zip --clobber --repo "$GITHUB_REPOSITORY"
